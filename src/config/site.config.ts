@@ -2,7 +2,7 @@
  * CONFIGURAZIONE CENTRALE DEL SITO
  * 
  * Questo è il punto unico in cui modificare:
- * - Il nome del software (attualmente placeholder [NOME PRODOTTO])
+ * - Il nome e i metadati generali del software
  * - I testi e percorsi delle Call to Action (CTA)
  * - I dati di contatto e i placeholder legali
  * - I metadati generali del sito
@@ -44,7 +44,6 @@ export interface SiteConfig {
 }
 
 export const SITE_CONFIG: SiteConfig = {
-  // Sostituire questo valore quando il nome definitivo verrà scelto
   productName: "LabGale",
   shortName: "LabGale",
 
@@ -56,7 +55,7 @@ export const SITE_CONFIG: SiteConfig = {
 
   // Call to Action primarie e secondarie configurabili
   primaryCta: {
-    label: "Scarica gratis",
+    label: "Verifica le release",
     href: "/scarica",
   },
   secondaryCta: {
@@ -84,7 +83,7 @@ export const SITE_CONFIG: SiteConfig = {
   // Dichiarazioni di posizionamento verificate
   positioning: {
     isFree: true,
-    freeStatement: "Software professionale senza costi di licenza o canoni ricorrenti.",
-    desktopNotice: "Applicazione desktop ad alte prestazioni per Windows, macOS e Linux. Massima libertà: puoi usare MongoDB in locale sul tuo computer per la privacy assoluta oppure collegare la tua istanza MongoDB Atlas autonoma.",
+    freeStatement: "Il software è distribuito gratuitamente per scelta del suo autore.",
+    desktopNotice: "La disponibilità dei pacchetti e le architetture sono indicate nelle release. MongoDB va predisposto secondo la configurazione scelta.",
   },
 };

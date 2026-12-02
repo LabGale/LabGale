@@ -1,6 +1,6 @@
-# Sito Web Ufficiale — Software Gestionale per Laboratorio Galenico
+# Sito LabGale
 
-Sito web moderno, veloce, accessibile e orientato alla SEO/GEO per la distribuzione e presentazione del software gestionale gratuito dedicato ai laboratori galenici delle farmacie italiane.
+Sito informativo del progetto LabGale, realizzato con Next.js App Router ed esportazione statica per Cloudflare Pages.
 
 ---
 
@@ -14,29 +14,30 @@ Sito web moderno, veloce, accessibile e orientato alla SEO/GEO per la distribuzi
 6. [Mappa e Struttura del Progetto](#6-mappa-e-struttura-del-progetto)
 7. [Come e Dove Modificare i Contenuti](#7-come-e-dove-modificare-i-contenuti)
 8. [Modifica del Tema Visivo e dei Colori](#8-modifica-del-tema-visivo-e-dei-colori)
-9. [Come Aggiungere una Nuova Funzionalità](#9-come-aggiungere-una-nuova-funzionalit%C3%A0)
+9. [Pubblicazione delle informazioni sulle funzionalità](#9-pubblicazione-delle-informazioni-sulle-funzionalit%C3%A0)
 10. [Gestione dei File Scaricabili e delle Release](#10-gestione-dei-file-scaricabili-e-delle-release)
 11. [Gestione delle Immagini e degli Screenshot](#11-gestione-delle-immagini-e-degli-screenshot)
 12. [Gestione SEO e Metadati](#12-gestione-seo-e-metadati)
-13. [Sostituzione del Nome Prodotto e dei Placeholder](#13-sostituzione-del-nome-prodotto-e-dei-placeholder)
+13. [Verifiche locali](#13-verifiche-locali)
 
 ---
 
 ## 1. Requisiti di Sistema
 
-Per eseguire, modificare e compilare questo sito sul tuo computer sono necessari:
-- **Node.js** versione 18.17.0 o successiva (oppure **Deno** 2.0+)
-- **npm** (incluso in Node.js) o in alternativa **pnpm** / **yarn**
-- Qualsiasi editor di testo moderno (es. VS Code, Antigravity IDE, Cursor)
+Per installare le dipendenze ed eseguire la build:
+- **Node.js** 22.23.5 (requisito dichiarato: Node 22.13.0 o successivo, sempre nel ramo 22.x; versione fissata in `.node-version`)
+- **npm**, incluso in Node.js
+- **Stack**: Next.js 16.4.6, React 19.3.1, Tailwind CSS 3.4.19 e TypeScript 5.9.3
+- **Lint**: ESLint 9.39.5 con configurazione flat
 
 ---
 
 ## 2. Installazione delle Dipendenze
 
-Apri il terminale all'interno della cartella del progetto (`sito_gestionale_laboratorio`) ed esegui:
+Apri il terminale nella cartella del progetto ed esegui:
 
 ```bash
-npm install
+npm ci
 ```
 
 Tutte le librerie necessarie (Next.js, React, Tailwind CSS, TypeScript) verranno scaricate automaticamente.
@@ -66,23 +67,86 @@ Prima di pubblicare il sito, verifica che la compilazione di produzione non cont
 npm run build
 ```
 
-Questo comando genera la versione ottimizzata, statica e minificata del sito all'interno della cartella nascosta `.next`.
+Questo comando genera l'esportazione statica nella cartella `out/`, configurata con `output: "export"` in `next.config.mjs`.
+Il progetto usa Next.js 16 e Turbopack, attivo per impostazione predefinita nelle build di produzione.
 
 ---
 
 ## 5. Guida al Deploy (Messa Online)
 
-Il sito è progettato con l'architettura **Next.js App Router** e può essere ospitato gratuitamente o a costi minimi su qualsiasi piattaforma:
+Il deploy attualmente in uso è Cloudflare Pages con esportazione statica. Per configurare o verificare il progetto nella dashboard Cloudflare:
 
-### Opzione A: Vercel (Consigliata per semplicità)
-1. Crea un account su [Vercel](https://vercel.com).
-2. Collega il tuo repository GitHub (`sito_gestionale_laboratorio`).
-3. Vercel rileverà automaticamente Next.js e pubblicherà il sito in circa 60 secondi.
-4. Nelle impostazioni del progetto su Vercel, collega il tuo dominio ufficiale (es. `www.tuodominio.it`).
+1. In **Workers & Pages**, seleziona il progetto Pages collegato al repository del sito.
+2. Usa `npm run build` come comando di build e `out` come directory degli artefatti.
+3. Mantieni la configurazione Git e il dominio attualmente collegati; il sito usa `public/_redirects` per i reindirizzamenti.
+4. Verifica una build tramite preview prima di pubblicare. Questa guida non autorizza il deploy in produzione.
 
-### Opzione B: Netlify, Cloudflare Pages o Server Tradizionale
-- **Netlify**: importa il repository e imposta il build command `npm run build`.
-- **Hosting Linux tradizionale con Node.js**: esegui `npm run build` seguito da `npm run start` (consigliato con `pm2`).
+Il repository fissa Node.js tramite `.node-version`; Cloudflare Pages deve
+usare la build image v3 (o comunque rispettare quel file). Se nel progetto
+Cloudflare è impostato `NODE_VERSION`, mantenerlo a `22.23.5`. Il comando di
+build resta `npm run build` e la directory di output resta `out`.
+
+#### Variabili d'ambiente per Cloudflare Pages
+
+Imposta le variabili in **Workers & Pages → progetto Pages → Settings →
+Variables and Secrets → Production**. Le variabili `NEXT_PUBLIC_*` vengono
+inserite nel bundle statico durante la build: i loro valori sono pubblici e
+non devono essere usati per credenziali riservate.
+
+| Variabile | Quando impostarla | Utilizzo |
+|---|---|---|
+| `NEXT_PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN` | Obbligatoria in Production | Token Web Analytics del beacon manuale Cloudflare. Copialo dalla configurazione del sito Web Analytics associato al dominio. |
+| `NEXT_PUBLIC_WEB3FORMS_KEY` | Necessaria se si vuole abilitare l'invio del modulo Contatti | Access key Web3Forms usata dal modulo per inviare i messaggi. Se assente, il modulo mostra il recapito email alternativo. |
+| `NODE_VERSION` | Facoltativa, solo se la build non applica `.node-version` | Impostare `22.23.5`; il progetto contiene già `.node-version` con questa versione. |
+
+Non aggiungere un token GitHub: le release sono lette dall'API pubblica senza
+autenticazione. Le build Preview non richiedono il token Analytics: il beacon è
+limitato ai domini di produzione `labgale.it` e `www.labgale.it`.
+
+### Cloudflare Web Analytics
+
+Il beacon ufficiale è inserito dal layout globale tramite
+`src/components/analytics/CloudflareWebAnalytics.tsx`. Si carica soltanto
+nelle build di produzione aperte su `labgale.it` o `www.labgale.it`;
+localhost, ambienti di sviluppo, anteprime `*.pages.dev` e altri host sono
+esclusi anche quando servono una build di produzione. Il valore viene letto da
+`NEXT_PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN` al momento della build; in assenza
+della variabile sul dominio di produzione, il beacon non viene caricato e
+viene registrato un errore in console.
+
+Il beacon rileva automaticamente la navigazione client-side: non aggiungere
+invii manuali per ogni cambio di pagina. In Cloudflare verificare che
+l'iniezione automatica sia disattivata sia per la zona sia per il progetto
+Pages, per evitare duplicazioni o caricamenti sulle anteprime. Verificare anche
+eventuali filtri geografici e che la Content Security Policy consenta lo
+script `https://static.cloudflareinsights.com/beacon.min.js` e, per
+l'inserimento manuale, le connessioni a `https://cloudflareinsights.com`
+(vedi [documentazione Cloudflare](https://developers.cloudflare.com/web-analytics/faq/#what-do-i-need-to-add-to-my-content-security-policy-csp)).
+
+Nella dashboard Cloudflare, aprire **Web Analytics** e usare **Add a site** per registrare il dominio configurato per il beacon. In **Manage site** verificare l'hostname e che il beacon usi la configurazione esistente. Per un progetto Pages mantenere disattivata l'iniezione automatica, dato che il sito carica il beacon manualmente.
+
+Dopo un deploy autorizzato, controllare nella scheda Network del browser che
+venga caricato un solo beacon e che le richieste a `/cdn-cgi/rum` siano inviate
+anche navigando tra pagine e usando indietro/avanti. Verificare poi i dati nella
+dashboard Cloudflare: possono comparire con ritardo o essere influenzati da
+filtri, blocchi del browser e condizioni di rete. Una prova locale non
+conferma la ricezione effettiva nella dashboard.
+
+La dashboard Web Analytics fornisce visite e visualizzazioni di pagina,
+pagine più visitate, provenienza (host referer) e paese. Sono inoltre
+disponibili dimensioni aggregate per browser, sistema operativo e tipo di
+dispositivo. La copertura può variare in base al traffico e ai filtri
+configurati. Consultare la [definizione delle metriche](https://developers.cloudflare.com/web-analytics/data-metrics/high-level-metrics/)
+e le [dimensioni disponibili](https://developers.cloudflare.com/web-analytics/data-metrics/dimensions/).
+Web Analytics non fornisce i conteggi dei download del gestionale.
+Prima del rilascio, verificare anche con il consulente privacy le basi
+giuridiche e le garanzie per eventuali trasferimenti, in relazione agli
+accordi effettivamente applicabili con Cloudflare.
+
+Non è presente un banner di consenso per cookie analitici: la configurazione
+attuale usa Cloudflare Web Analytics, che dichiara di non usare cookie o
+storage del browser. Verificare nuovamente informativa e consenso se vengono
+aggiunti strumenti diversi o se cambia la configurazione del beacon.
 
 ---
 
@@ -100,40 +164,47 @@ sito_gestionale_laboratorio/
 │
 ├── src/
 │   ├── config/                   # ⚙️ CONFIGURAZIONI GLOBALI (Single Source of Truth)
-│   │   ├── site.config.ts        # Nome prodotto, payoff, CTA, email, ragione sociale
-│   │   └── navigation.config.ts  # Voci dei menu header e footer
+│   │   ├── site.config.ts        # Metadati, CTA e recapiti
+│   │   ├── navigation.config.ts  # Voci dei menu header e footer
+│   │   └── github.config.ts      # Repository ufficiale, da configurare quando sarà pubblico
 │   │
 │   ├── data/                     # 📊 DATI E CONTENUTI STRUTTURATI
-│   │   ├── features.data.ts      # Le 8 funzionalità ufficiali (testi, problemi risolti)
-│   │   ├── releases.data.ts      # Versioni, link installer (.exe, .dmg), requisiti e SHA-256
+│   │   ├── features.data.ts      # Aree funzionali pubblicate
 │   │   ├── faq.data.ts           # Domande e risposte frequenti
-│   │   └── guides.data.ts        # Guide passo-passo per il centro assistenza
+│   │   └── guides.data.ts        # Guide verificate e scaletta interna delle guide future
 │   │
 │   ├── components/               # 🧩 COMPONENTI RIUTILIZZABILI
 │   │   ├── layout/               # Header, Footer
 │   │   ├── ui/                   # Button, Card, Badge, SectionHeading, Icons
-│   │   ├── sections/             # Hero, PainPoints, FeaturesGrid, AppMockup, FinalCta
+│   │   ├── sections/             # Hero, FeaturesGrid, AppMockup, FinalCta
+│   │   ├── downloads/            # Release GitHub caricate a runtime
+│   │   ├── guides/               # Blocchi guida e copia comandi
+│   │   ├── analytics/            # Beacon manuale Cloudflare Web Analytics
 │   │   └── seo/                  # StructuredData (Schema.org JSON-LD)
 │   │
-│   ├── app/                      # 🌐 PAGINE E ROTTE DEL SITO (Next.js App Router)
+│   ├── app/                      # 🌐 PAGINE E ROTTE DEL SITO (Next.js 16 App Router)
 │   │   ├── layout.tsx            # Struttura comune (Head, Header, Footer)
 │   │   ├── page.tsx              # Homepage
-│   │   ├── software/page.tsx     # Pagina "Il Gestionale"
-│   │   ├── funzionalita/         # Indice e pagine di dettaglio delle 8 funzioni
-│   │   ├── scarica/page.tsx      # Pagina Download
-│   │   ├── perche-gratuito/page.tsx # Pagina Trasparenza & Gratuità
-│   │   ├── assistenza/           # Guide, Video, FAQ
+│   │   ├── software/page.tsx     # Panoramica del software
+│   │   ├── funzionalita/         # Indice e dettagli delle funzionalità pubblicate
+│   │   ├── scarica/page.tsx      # Release e download GitHub
+│   │   ├── perche-gratuito/      # Pagina Il progetto open source (URL mantenuto)
+│   │   ├── assistenza/           # FAQ e guide per sistema operativo
+│   │   │   └── guide/[slug]/     # Dettaglio statico delle guide pubblicate
 │   │   ├── chi-siamo/page.tsx    # Origine del progetto
 │   │   ├── contatti/page.tsx     # Modulo di contatto
 │   │   ├── privacy/page.tsx      # Privacy Policy GDPR
 │   │   ├── termini/page.tsx      # Termini di utilizzo
-│   │   └── sitemap.ts            # Generatore dinamico di sitemap.xml
+│   │   └── sitemap.ts            # Sitemap generata durante la build statica
 │   │
 │   └── styles/
 │       └── globals.css           # Variabili di colore (Verde Flet) e token Dark Mode
 │
 ├── tailwind.config.ts            # Setup stili Tailwind (Segoe UI, scala 8px)
-├── package.json                  # Dipendenze e comandi
+├── .node-version                 # Node.js 22.23.5
+├── eslint.config.mjs             # ESLint 9 flat config
+├── package.json                  # Dipendenze, requisiti Node e comandi
+├── package-lock.json             # Lockfile npm per installazioni riproducibili
 └── README.md                     # Questa guida
 ```
 
@@ -145,14 +216,13 @@ Non è necessario modificare il codice HTML delle singole pagine per cambiare te
 
 | Se desideri modificare: | Apri il file: |
 | :--- | :--- |
-| **Nome del software o payoff** | `src/config/site.config.ts` |
-| **Testo dei pulsanti CTA ("Scarica gratis")** | `src/config/site.config.ts` |
-| **Email di contatto o Partita IVA** | `src/config/site.config.ts` |
+| **Nome, descrizione e recapiti** | `src/config/site.config.ts` |
 | **Voci del menu o del footer** | `src/config/navigation.config.ts` |
-| **Descrizione delle 8 funzionalità** | `src/data/features.data.ts` |
+| **Repository GitHub ufficiale** | `src/config/github.config.ts` |
+| **Descrizione delle funzionalità** | `src/data/features.data.ts` |
 | **Domande frequenti (FAQ)** | `src/data/faq.data.ts` |
-| **Guide e istruzioni di installazione** | `src/data/guides.data.ts` |
-| **Link e versioni dei file scaricabili** | `src/data/releases.data.ts` |
+| **Guide verificate e scaletta non pubblicata** | `src/data/guides.data.ts` |
+| **Recupero release e asset** | `src/lib/github/releases.ts` |
 
 ---
 
@@ -173,105 +243,68 @@ Modificando questi valori esadecimali, l'intero sito assumerà istantaneamente l
 
 ---
 
-## 9. Come Aggiungere una Nuova Funzionalità
+## 9. Pubblicazione delle informazioni sulle funzionalità
 
-Quando in futuro il **modulo etichette** o un'altra funzione sarà pronta per essere pubblicata sul sito:
-1. Apri `src/data/features.data.ts`.
-2. Aggiungi un nuovo blocco all'array `FEATURES`:
-   ```typescript
-   {
-     slug: "etichette",
-     title: "Stampa Etichette Galeniche",
-     shortTitle: "Etichette",
-     shortDescription: "Generazione e stampa immediata delle etichette a norma F.U.",
-     fullDescription: "Compilazione automatica di data limite di utilizzo, avvertenze...",
-     problemSolved: "Elimina la compilazione a mano o con modelli Word...",
-     howItWorks: ["...", "..."],
-     benefits: ["...", "..."],
-     icon: "ClipboardCheck",
-     relatedSlugs: ["fogli-lavorazione", "sostanze"]
-   }
-   ```
-3. Il sito creerà in automatico:
-   - La card nella home page
-   - La voce nella pagina `/funzionalita`
-   - La pagina dedicata `/funzionalita/etichette`
-   - La riga nella sitemap XML per Google.
+Pubblica una funzionalità soltanto dopo aver verificato il comportamento
+effettivo nel gestionale e averne concordato la disponibilità per una release.
+Descrizioni, nomi delle schermate, procedure e requisiti devono corrispondere
+al software; non usare testi segnaposto o confronti con altri prodotti.
 
 ---
 
-## 10. Gestione dei File Scaricabili e delle Release
+## 10. Release, download e conteggi GitHub
 
-Quando compili una nuova versione del software per Windows, macOS o Linux, apri:
-👉 `src/data/releases.data.ts`
+Il repository ufficiale del gestionale non è ancora configurato. Quando sarà
+pubblico, impostare una sola volta `name` in `src/config/github.config.ts`
+(owner già impostato su `LabGale`). Non collegare repository o release di
+sviluppo.
 
-Aggiorna la versione e inserisci i link reali dei pacchetti:
-```typescript
-export const CURRENT_RELEASE = {
-  version: "1.0.1",
-  releaseDate: "Novembre 2026",
-  platforms: [
-    {
-      os: "windows",
-      downloadUrl: "https://tuodominio.it/downloads/gestionale-setup-1.0.1.exe",
-      sha256: "hash_generato_dal_tuo_installer",
-      isAvailable: true // Imposta a false se la piattaforma non è ancora pronta
-    }
-  ]
-};
-```
-I pulsanti di download, le dimensioni dei file e i requisiti della pagina `/scarica` si aggiorneranno automaticamente.
+La pagina `/scarica` interroga dal browser l'endpoint pubblico GitHub
+`/repos/{owner}/{repo}/releases/latest`, senza token o backend, e mostra solo
+asset della release stabile corrente riconosciuti per sistema operativo. Le
+informazioni su versione, data, nome asset, dimensione e digest SHA-256
+provengono dai metadati ufficiali; se GitHub non pubblica un digest, la pagina
+lo dichiara invece di inventarlo. La cache in memoria e la deduplicazione delle
+richieste riducono le chiamate ripetute; richieste anonime GitHub hanno limiti
+di frequenza, che la pagina segnala.
+
+GitHub espone `download_count` per asset nella [REST API ufficiale](https://docs.github.com/en/rest/releases/assets?apiVersion=2026-03-10).
+Per controllare internamente i conteggi per file, sistema operativo e release,
+consultare la pagina Releases del repository oppure l'API, raggruppando gli
+asset per nome e release. Il sito non mostra i conteggi al pubblico e non
+registra clic sui pulsanti. Ogni nuova release stabile compare automaticamente
+senza un deploy del sito.
 
 ---
 
-## 11. Gestione delle Immagini e degli Screenshot
+## 11. Anteprima dell'interfaccia
 
-Al momento il sito include un elegante mockup grafico CSS dell'interfaccia (`AppMockup.tsx`). Quando avrai a disposizione gli screenshot definitivi del software:
-1. Salva le immagini PNG (ottimizzate a risoluzione standard, es. 1920x1080) nella cartella:
-   `public/assets/screenshots/`
-2. Esempio di file: `public/assets/screenshots/schermata-principale.png`.
-3. Potrai richiamarle direttamente nel componente `AppMockup.tsx` o nelle pagine delle funzionalità usando il tag `<img src="/assets/screenshots/schermata-principale.png" alt="..." />`.
+`AppMockup.tsx` è un mockup illustrativo realizzato con dati dimostrativi e
+non uno screenshot del software. Non presentarlo come schermata reale; per
+aggiungere screenshot, usa immagini verificate e descrizioni accessibili.
 
 ---
 
 ## 12. Gestione SEO e Metadati
 
-Il sito include un'infrastruttura SEO e AI Search completa:
-- **Metadati dinamici**: configurati in `src/app/layout.tsx`.
-- **Dati Strutturati Schema.org**: gestiti tramite `src/components/seo/StructuredData.tsx` (`SoftwareApplication`, `FAQPage`, `BreadcrumbList`).
-- **Sitemap Dinamica**: generata automaticamente all'indirizzo `/sitemap.xml`.
-- **Robots**: presente in `public/robots.txt`.
-
-Quando acquisti il dominio definitivo, aggiorna semplicemente il campo `url` in `src/config/site.config.ts`.
+Metadati e dati strutturati sono in `src/app/layout.tsx` e
+`src/components/seo/StructuredData.tsx`. La sitemap viene generata da
+`src/app/sitemap.ts` e include le funzionalità e le sole guide pubblicate.
+Mantieni titolo, descrizione, autore e sistemi operativi coerenti con le
+informazioni effettivamente disponibili.
 
 ---
 
-## 13. Sostituzione del Nome Prodotto e dei Placeholder
+## 13. Verifiche locali
 
-Nel codice non compare alcun nome provvisorio disperso nelle pagine. Tutte le istanze fanno riferimento a:
-👉 `src/config/site.config.ts`
-
-Quando il nome commerciale definitivo sarà stato approvato:
-1. Apri `src/config/site.config.ts`.
-2. Sostituisci:
-   ```typescript
-   productName: "[NOME PRODOTTO]", // <-- Inserisci qui il nome ufficiale
-   ```
-3. Compila anche i dati aziendali mancanti:
-   ```typescript
-   contact: {
-     email: "info@tuonome.it",
-   },
-   company: {
-     legalName: "Farmacia Rossi S.n.c.",
-     vatNumber: "12345678901",
-     address: "Via Roma 1",
-     city: "Milano"
-   }
-   ```
-4. Salva il file: **l'intero sito, dal titolo delle pagine al footer, rifletterà istantaneamente il nuovo nome e i tuoi dati societari.**
+Esegui `npm ci`, `npm run typecheck`, `npm run lint` e `npm run build`. Il
+typecheck genera prima i tipi di route con `next typegen`; il lint usa ESLint 9
+con la configurazione flat `eslint.config.mjs`. La build deve completare
+l'esportazione statica; prima di pubblicare, controlla link interni, sitemap,
+guide, layout mobile e desktop e i redirect Cloudflare Pages.
 
 ---
 
-### Assistenza per lo Sviluppatore / Titolare
-In caso di dubbi sulla configurazione o sui comandi di pubblicazione, fai riferimento a questo file o contatta il supporto tecnico dedicato.
+Il progetto è sviluppato individualmente da Stefano Perna. Per informazioni
+usa l'indirizzo pubblicato nella pagina Contatti; non è previsto un servizio
+continuativo di assistenza tecnica.

@@ -544,7 +544,7 @@ export function AppMockup({ showDrawer = false }: { showDrawer?: boolean }) {
       className="mx-auto w-full max-w-[1200px]"
       style={{ height: innerHeight ? innerHeight * scale : undefined }}
       role="group"
-      aria-label="Anteprima interattiva di LabGale: clicca l'icona del menu per aprirlo"
+      aria-label="Mockup illustrativo interattivo di LabGale con dati dimostrativi"
     >
       <div
         ref={innerRef}

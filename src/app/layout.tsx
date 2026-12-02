@@ -3,6 +3,7 @@ import { SITE_CONFIG } from "@/config/site.config";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { StructuredData } from "@/components/seo/StructuredData";
+import { CloudflareWebAnalytics } from "@/components/analytics/CloudflareWebAnalytics";
 import "@/styles/globals.css";
 
 function getMetadataBase(): URL {
@@ -29,13 +30,13 @@ export const metadata: Metadata = {
     "software farmacia galenica windows mac linux",
     "norme buona preparazione NBP",
   ],
-  authors: [{ name: SITE_CONFIG.productName }],
-  creator: SITE_CONFIG.productName,
+  authors: [{ name: "Stefano Perna" }],
+  creator: "Stefano Perna",
   openGraph: {
     type: "website",
     locale: "it_IT",
     url: SITE_CONFIG.url,
-    title: `${SITE_CONFIG.productName} — Gestionale Galenico Semplice e Gratuito`,
+    title: `${SITE_CONFIG.productName} — Gestionale per il laboratorio galenico`,
     description: SITE_CONFIG.description,
     siteName: SITE_CONFIG.productName,
   },
@@ -66,6 +67,7 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
+        <CloudflareWebAnalytics />
       </body>
     </html>
   );

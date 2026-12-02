@@ -23,7 +23,8 @@ yarn-debug.log*
 yarn-error.log*
 
 # Local environment files
-.env*.local
+.env*
+!.env.example
 
 # Vercel
 .vercel

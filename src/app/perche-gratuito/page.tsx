@@ -1,166 +1,138 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE_CONFIG } from "@/config/site.config";
+import { getOfficialRepositoryUrl } from "@/config/github.config";
 import { Card } from "@/components/ui/Card";
-import { Check, ShieldCheck, HardDrive } from "@/components/ui/Icons";
-import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
+import { FlaskConical, HardDrive, ShieldCheck } from "@/components/ui/Icons";
 
 export const metadata: Metadata = {
-  title: `Perché è Gratuito? | ${SITE_CONFIG.productName}`,
+  title: `Il progetto open source | ${SITE_CONFIG.productName}`,
   description:
-    `Perché ${SITE_CONFIG.productName} viene distribuito gratuitamente, come nasce il progetto e cosa è verificabile sulla licenza e sulla gestione dei dati.`,
+    "Origine, licenza e principi del progetto indipendente LabGale, ideato e sviluppato da Stefano Perna.",
 };
 
-export default function WhyFreePage() {
-  const productName = SITE_CONFIG.productName;
+export default function OpenSourceProjectPage() {
+  const repositoryUrl = getOfficialRepositoryUrl();
 
   return (
-    <>
-      <div className="py-12 md:py-16">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-          <header className="text-center space-y-4">
-            <span className="inline-block px-3 py-1 text-body-sm font-semibold text-brand-700 bg-brand-50 border border-brand-200 rounded-full uppercase tracking-wider">
-              Filosofia del progetto
-            </span>
+    <div className="py-12 md:py-16">
+      <div className="mx-auto max-w-4xl space-y-10 px-4 sm:px-6 lg:px-8">
+        <header className="space-y-4 text-center">
+          <span className="inline-flex rounded-full border border-brand-200 bg-brand-50 px-3 py-1 text-body-sm font-semibold text-brand-700">
+            Filosofia del progetto
+          </span>
+          <h1 className="text-display font-extrabold tracking-tight text-content-primary md:text-[40px]">
+            Il progetto open source
+          </h1>
+          <p className="text-body-lg leading-relaxed text-content-secondary">
+            LabGale è un progetto indipendente ideato e sviluppato da Stefano
+            Perna, farmacista che si occupa direttamente del laboratorio
+            galenico.
+          </p>
+        </header>
 
-            <h1 className="text-display md:text-[40px] font-extrabold text-content-primary tracking-tight">
-              Perché {productName} è gratuito?
-            </h1>
-
-            <p className="text-body-lg text-content-secondary leading-relaxed">
-              Un gestionale galenico professionale viene distribuito
-              gratuitamente per rendere accessibile alle farmacie uno
-              strumento informatico dedicato al laboratorio galenico.
-            </p>
-          </header>
-
-          <section className="space-y-5">
-            <h2 className="text-heading-2 font-bold text-content-primary">
-              Perché è gratuito
+        <section className="grid grid-cols-1 gap-5 md:grid-cols-3">
+          <Card padding="lg" className="space-y-3 border-border-subtle bg-white">
+            <FlaskConical className="h-6 w-6 text-brand-700" aria-hidden="true" />
+            <h2 className="text-heading-3 font-bold text-content-primary">
+              Esperienza diretta
             </h2>
+            <p className="text-body-sm leading-relaxed text-content-secondary">
+              Lo sviluppo nasce dall'esperienza professionale nel lavoro di
+              laboratorio e dall'attenzione alle attività quotidiane del
+              farmacista preparatore.
+            </p>
+          </Card>
+          <Card padding="lg" className="space-y-3 border-border-subtle bg-white">
+            <ShieldCheck className="h-6 w-6 text-brand-700" aria-hidden="true" />
+            <h2 className="text-heading-3 font-bold text-content-primary">
+              Trasparenza
+            </h2>
+            <p className="text-body-sm leading-relaxed text-content-secondary">
+              Il progetto è destinato alla pubblicazione con licenza
+              AGPL-3.0. Il codice sorgente sarà collegato da questa pagina
+              quando il repository pubblico ufficiale sarà disponibile.
+            </p>
+          </Card>
+          <Card padding="lg" className="space-y-3 border-border-subtle bg-white">
+            <HardDrive className="h-6 w-6 text-brand-700" aria-hidden="true" />
+            <h2 className="text-heading-3 font-bold text-content-primary">
+              Indipendenza
+            </h2>
+            <p className="text-body-sm leading-relaxed text-content-secondary">
+              La distribuzione gratuita e open source è una scelta personale
+              dell'autore. Il progetto non è gestito da un team o da una
+              struttura di assistenza.
+            </p>
+          </Card>
+        </section>
 
-            <Card
-              padding="lg"
-              className="bg-white border-border-subtle space-y-4"
-            >
-              <p className="text-body-md text-content-secondary leading-relaxed">
-                {productName} nasce per rispondere alle esigenze delle
-                farmacie con laboratorio galenico. L'obiettivo è sviluppare
-                uno strumento specializzato e accessibile, per farmacie
-                aperte al pubblico e ospedaliere.
-              </p>
-
-              <ul className="space-y-2 text-body-md text-content-secondary">
-                <li className="flex items-start gap-2">
-                  <Check className="w-5 h-5 text-brand-600 shrink-0 mt-0.5" />
-                  <span>Il gestionale è distribuito gratuitamente.</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <Check className="w-5 h-5 text-brand-600 shrink-0 mt-0.5" />
-                  <span>Non è previsto un canone obbligatorio per utilizzarlo.</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <Check className="w-5 h-5 text-brand-600 shrink-0 mt-0.5" />
-                  <span>
-                    Il progetto è dedicato alle attività del laboratorio
-                    galenico.
-                  </span>
-                </li>
-              </ul>
-            </Card>
-          </section>
-
-          <section className="space-y-5">
-            <div className="flex items-center gap-3">
-              <div className="w-11 h-11 rounded-lg bg-brand-50 flex items-center justify-center shrink-0">
-                <ShieldCheck className="w-6 h-6 text-brand-700" />
-              </div>
-              <h2 className="text-heading-2 font-bold text-content-primary">
-                Codice sorgente e licenza AGPL-3.0
-              </h2>
-            </div>
-
-            <p className="text-body-md text-content-secondary leading-relaxed">
-              Il codice sorgente è pubblicato nel{" "}
-              <a
-                href="https://github.com/LabGale/LabGale"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-semibold text-brand-700 hover:underline"
-              >
-                repository del progetto
+        <section className="space-y-4">
+          <h2 className="text-heading-2 font-bold text-content-primary">
+            Condivisione e contributi
+          </h2>
+          <p className="text-body-md leading-relaxed text-content-secondary">
+            Rendere disponibile il lavoro svolto permette ad altri
+            professionisti e sviluppatori di esaminarlo, utilizzarlo e
+            contribuire nel rispetto della licenza. Le modalità di
+            contribuzione saranno pubblicate insieme al repository ufficiale.
+          </p>
+          {repositoryUrl ? (
+            <div className="flex flex-wrap gap-4">
+              <a className="font-semibold text-brand-700 hover:underline" href={repositoryUrl} target="_blank" rel="noopener noreferrer">
+                Repository GitHub
               </a>
-              . {productName} è distribuito secondo i termini della GNU Affero
-              General Public License versione 3 (AGPL-3.0).
-            </p>
-
-            <p className="text-body-md text-content-secondary leading-relaxed">
-              La licenza consente di utilizzare, studiare, modificare e
-              redistribuire il software nel rispetto delle sue condizioni.
-              Prevede inoltre specifici obblighi per le versioni modificate
-              rese disponibili attraverso una rete, compresi quelli relativi
-              all'accesso al codice sorgente corrispondente.
-            </p>
-
-            <a
-              href="https://www.gnu.org/licenses/agpl-3.0.html"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-block text-body-sm font-semibold text-brand-700 hover:underline"
-            >
-              Consulta il testo ufficiale della GNU AGPL-3.0 →
-            </a>
-          </section>
-
-          <section className="space-y-5">
-            <div className="flex items-center gap-3">
-              <div className="w-11 h-11 rounded-lg bg-brand-50 flex items-center justify-center shrink-0">
-                <HardDrive className="w-6 h-6 text-brand-700" />
-              </div>
-              <h2 className="text-heading-2 font-bold text-content-primary">
-                Gestione dei dati
-              </h2>
+              <a className="font-semibold text-brand-700 hover:underline" href={`${repositoryUrl}/tree/main`} target="_blank" rel="noopener noreferrer">
+                Codice sorgente
+              </a>
+              <a className="font-semibold text-brand-700 hover:underline" href={`${repositoryUrl}/releases`} target="_blank" rel="noopener noreferrer">
+                Release
+              </a>
             </div>
-
-            <p className="text-body-md text-content-secondary leading-relaxed">
-              Il gestionale utilizza MongoDB; la farmacia può scegliere un
-              database locale o remoto. La scelta e la gestione
-              dell'infrastruttura e dei dati sono responsabilità
-              dell'utilizzatore. Per i dettagli sulla configurazione, consulta
-              la pagina{" "}
-              <Link
-                href="/software"
-                className="font-semibold text-brand-700 hover:underline"
-              >
-                Software
-              </Link>
-              .
+          ) : (
+            <p className="rounded-lg border border-border-subtle bg-slate-50 p-4 text-body-sm text-content-secondary">
+              Il repository pubblico ufficiale è in preparazione. I collegamenti
+              al codice e alle release saranno attivati dopo la sua
+              pubblicazione; non vengono collegati repository di sviluppo.
             </p>
-          </section>
+          )}
+        </section>
 
-          <section className="bg-white border border-border-subtle rounded-xl p-8 space-y-4">
-            <h2 className="text-heading-2 font-bold text-content-primary">
-              Sviluppo e sostenibilità
-            </h2>
+        <section className="space-y-4 border-t border-border-subtle pt-7">
+          <h2 className="text-heading-2 font-bold text-content-primary">
+            Licenza AGPL-3.0
+          </h2>
+          <p className="text-body-md leading-relaxed text-content-secondary">
+            La licenza scelta per LabGale è la GNU Affero General Public
+            License versione 3 (AGPL-3.0). I diritti e gli obblighi applicabili
+            sono quelli definiti dal testo integrale della licenza.
+          </p>
+          <a
+            href="https://www.gnu.org/licenses/agpl-3.0.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center font-semibold text-brand-700 hover:underline"
+          >
+            Leggi il testo ufficiale della GNU AGPL-3.0
+          </a>
+        </section>
 
-            <p className="text-body-md text-content-secondary leading-relaxed">
-              {productName} è un progetto indipendente, ideato, progettato e
-              sviluppato da {SITE_CONFIG.company.legalName}. Sviluppo e
-              manutenzione richiedono tempo e risorse; la distribuzione
-              gratuita e la pubblicazione del codice sorgente riflettono la
-              volontà di mantenere accessibile uno strumento specializzato
-              per le farmacie.
-            </p>
-
-            <p className="text-body-sm text-content-muted leading-relaxed">
-              La disponibilità di aggiornamenti e di eventuale assistenza
-              futura non è garantita a tempo indeterminato.
-            </p>
-          </section>
-        </div>
+        <section className="border-t border-border-subtle pt-7">
+          <h2 className="text-heading-2 font-bold text-content-primary">
+            Distribuzione e dati
+          </h2>
+          <p className="mt-3 text-body-md leading-relaxed text-content-secondary">
+            LabGale è distribuito gratuitamente per scelta del suo autore.
+            L'applicazione utilizza MongoDB; la farmacia sceglie e gestisce
+            l'infrastruttura e i dati. Per i dettagli tecnici consulta la
+            panoramica del{" "}
+            <Link href="/software" className="font-semibold text-brand-700 hover:underline">
+              software
+            </Link>
+            .
+          </p>
+        </section>
       </div>
-
-      <FinalCtaSection />
-    </>
+    </div>
   );
 }

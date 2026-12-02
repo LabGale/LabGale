@@ -21,7 +21,7 @@ export const MAIN_NAV: NavItem[] = [
     href: "/funzionalita",
   },
   {
-    label: "Perché è gratuito",
+    label: "Il progetto open source",
     href: "/perche-gratuito",
   },
   {
@@ -37,7 +37,7 @@ export const FOOTER_SECTIONS: NavSection[] = [
       { label: "Panoramica del software", href: "/software" },
       { label: "Tutte le funzionalità", href: "/funzionalita" },
       { label: "Scarica il gestionale", href: "/scarica" },
-      { label: "Perché è gratuito", href: "/perche-gratuito" },
+      { label: "Il progetto open source", href: "/perche-gratuito" },
     ],
   },
   {

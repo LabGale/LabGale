@@ -21,7 +21,6 @@ export default function TermsPage() {
 
           <p className="text-body-sm text-content-muted">
             Condizioni generali di utilizzo del software e del sito web.
-            Ultimo aggiornamento: 3 novembre 2026.
           </p>
         </div>
 
@@ -108,10 +107,10 @@ export default function TermsPage() {
             </h2>
 
             <p>
-              {productName} è distribuito gratuitamente secondo i termini
-              della licenza{" "}
+              La licenza scelta per {productName} è la{" "}
               <strong>GNU Affero General Public License versione 3</strong>{" "}
-              (AGPL-3.0).
+              (AGPL-3.0). La distribuzione è gratuita per scelta personale
+              dell'autore.
             </p>
 
             <p>
@@ -149,11 +148,10 @@ export default function TermsPage() {
             </p>
 
             <p>
-              Il testo integrale della licenza è disponibile nel file{" "}
-              <code className="px-1 py-0.5 rounded bg-slate-100 text-content-primary text-sm">
-                LICENSE
-              </code>{" "}
-              distribuito insieme al software e sul sito ufficiale GNU:
+              Il testo integrale della licenza è consultabile sul sito
+              ufficiale GNU. Il repository pubblico ufficiale e il relativo
+              file di licenza saranno collegati quando saranno disponibili;
+              il sito non indirizza a repository di sviluppo:
             </p>
 
             <p>
@@ -168,16 +166,9 @@ export default function TermsPage() {
             </p>
 
             <p>
-              La distribuzione di {productName} non prevede attualmente canoni
-              di licenza, costi di attivazione o abbonamenti obbligatori.
-            </p>
-
-            <p>
-              La gratuità del software non comprende automaticamente
-              eventuali servizi o prodotti di terze parti, quali hosting,
-              database cloud, assistenza tecnica, consulenza, personalizzazioni
-              o infrastrutture informatiche, che possono comportare costi a
-              carico dell'utilizzatore.
+              Eventuali servizi o infrastrutture di terze parti scelti
+              autonomamente dall'utilizzatore sono regolati dalle condizioni
+              dei rispettivi fornitori.
             </p>
           </section>
 
@@ -441,10 +432,8 @@ export default function TermsPage() {
             </p>
 
             <p>
-              L'eventuale assistenza, consulenza, personalizzazione o
-              intervento tecnico potrà essere concordato separatamente tra le
-              parti, con condizioni e costi da definire prima dell'erogazione
-              del servizio.
+              Il progetto non prevede un servizio continuativo di assistenza
+              tecnica né tempi garantiti di risposta alle comunicazioni.
             </p>
 
             <p>
@@ -462,7 +451,7 @@ export default function TermsPage() {
             </h2>
 
             <p>
-              Il sito web {productName} ha finalità informative e promozionali
+              Il sito web {productName} ha finalità informative
               e fornisce informazioni sul progetto, sulle funzionalità del
               software e sulle modalità di contatto.
             </p>

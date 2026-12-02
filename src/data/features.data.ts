@@ -472,9 +472,9 @@ export const FEATURE_HIGHLIGHTS = [
     categories: [FEATURE_CATEGORIES[2]],
   },
   {
-    title: "Tariffazione e gestione",
+    title: "Documenti, tariffazione e strumenti",
     description:
-      "Prepara preventivi e consulta strumenti, documenti e impostazioni del gestionale.",
+      "Consulta documenti delle materie prime e usa gli strumenti di tariffazione e gestione disponibili.",
     icon: "Calculator",
     categories: [
       FEATURE_CATEGORIES[3],

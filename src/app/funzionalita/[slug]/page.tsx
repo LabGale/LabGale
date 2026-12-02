@@ -16,8 +16,13 @@ export function generateStaticParams() {
   }));
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const feature = FEATURES.find((f) => f.slug === params.slug);
+type FeaturePageProps = {
+  params: Promise<{ slug: string }>;
+};
+
+export async function generateMetadata({ params }: FeaturePageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const feature = FEATURES.find((f) => f.slug === slug);
   if (!feature) {
     return { title: "Funzionalità non trovata" };
   }
@@ -27,8 +32,9 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   };
 }
 
-export default function FeatureDetailPage({ params }: { params: { slug: string } }) {
-  const feature = FEATURES.find((f) => f.slug === params.slug);
+export default async function FeatureDetailPage({ params }: FeaturePageProps) {
+  const { slug } = await params;
+  const feature = FEATURES.find((f) => f.slug === slug);
 
   if (!feature) {
     notFound();
@@ -61,7 +67,7 @@ export default function FeatureDetailPage({ params }: { params: { slug: string }
 
         {/* Feature Hero */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-8 space-y-5">
+          <div className="lg:col-span-12 space-y-5">
             <div className="inline-flex items-center gap-2 text-brand-700 font-semibold text-body-sm bg-brand-50 border border-brand-200 px-3 py-1 rounded-full">
               <DynamicIcon name={feature.icon} className="w-4 h-4" />
               <span>{feature.category}</span>
@@ -94,24 +100,6 @@ export default function FeatureDetailPage({ params }: { params: { slug: string }
             </div>
           </div>
 
-          {/* Quick Summary Card */}
-          <div className="lg:col-span-4">
-            <Card padding="lg" className="bg-slate-50/80 border-border-strong space-y-4">
-              <h3 className="font-bold text-heading-3 text-content-primary">
-                In breve
-              </h3>
-              <ul className="space-y-3 text-body-sm text-content-secondary">
-                <li className="flex items-start gap-2">
-                  <Check className="w-4 h-4 text-brand-600 mt-0.5 shrink-0" />
-                  <span>Incluso gratuitamente nella versione 1.0.0</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <Check className="w-4 h-4 text-brand-600 mt-0.5 shrink-0" />
-                  <span>Nessun limite di record o preparazioni</span>
-                </li>
-              </ul>
-            </Card>
-          </div>
         </div>
 
         {/* Ambito e capacità */}

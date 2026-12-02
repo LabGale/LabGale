@@ -17,7 +17,7 @@ export function HeroSection() {
           {/* Badge */}
           <div className="inline-flex items-center gap-2">
             <Badge variant="brand" size="md" icon={<ShieldCheck className="w-4 h-4 text-brand-600" />}>
-              Gestionale galenico • Distribuito gratuitamente
+              Progetto indipendente per la galenica
             </Badge>
           </div>
 
@@ -69,6 +69,9 @@ export function HeroSection() {
         {/* App Mockup */}
         <div className="mt-12 md:mt-16">
           <AppMockup />
+          <p className="mt-3 text-center text-body-sm text-content-muted">
+            Anteprima illustrativa con dati dimostrativi.
+          </p>
         </div>
 
       </div>

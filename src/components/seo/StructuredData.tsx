@@ -1,6 +1,6 @@
 import React from "react";
 import { SITE_CONFIG } from "@/config/site.config";
-import { FaqItem } from "@/data/faq.data";
+import type { FaqItem } from "@/data/faq.data";
 
 export interface StructuredDataProps {
   type?: "software" | "faq" | "breadcrumbs";
@@ -19,24 +19,12 @@ export function StructuredData({ type = "software", faqItems, breadcrumbs }: Str
           "@type": "SoftwareApplication",
           "name": SITE_CONFIG.productName,
           "applicationCategory": "BusinessApplication",
-          "operatingSystem": "Windows, macOS, Linux",
-          "offers": {
-            "@type": "Offer",
-            "price": "0",
-            "priceCurrency": "EUR",
-            "description": "Software gestionale gratuito per il laboratorio galenico di farmacia."
-          },
+          "license": "https://www.gnu.org/licenses/agpl-3.0.html",
           "description": SITE_CONFIG.description,
           "url": SITE_CONFIG.url,
-          "publisher": {
-            "@type": "Organization",
-            "name": SITE_CONFIG.company.legalName || SITE_CONFIG.productName,
-            "url": SITE_CONFIG.url,
-            "contactPoint": {
-              "@type": "ContactPoint",
-              "email": SITE_CONFIG.contact.email,
-              "contactType": "Customer Support"
-            }
+          "author": {
+            "@type": "Person",
+            "name": "Stefano Perna"
           }
         },
         {

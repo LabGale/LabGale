@@ -1,85 +1,66 @@
-import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GUIDES } from "@/data/guides.data";
 import { SITE_CONFIG } from "@/config/site.config";
-import { Card } from "@/components/ui/Card";
-import { Badge } from "@/components/ui/Badge";
-import { ChevronRight, FileText, Check, AlertTriangle } from "@/components/ui/Icons";
 
 export const metadata: Metadata = {
-  title: "Guide all'Installazione e all'Uso",
-  description: "Guide passo-passo per installare il software su Windows, macOS e Linux, caricare sostanze e allestire preparazioni galeniche.",
+  title: `Guide di installazione | ${SITE_CONFIG.productName}`,
+  description:
+    "Guide verificate per installare LabGale e predisporre MongoDB su Windows, macOS e Linux.",
 };
 
 export default function GuidesPage() {
   return (
     <div className="py-12 md:py-16">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        
-        {/* Breadcrumb */}
-        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-body-sm text-content-muted">
-          <Link href="/" className="hover:text-content-primary transition-colors">Home</Link>
-          <ChevronRight className="w-3.5 h-3.5" />
-          <Link href="/assistenza" className="hover:text-content-primary transition-colors">Assistenza</Link>
-          <ChevronRight className="w-3.5 h-3.5" />
-          <span className="text-content-primary font-medium">Guide</span>
+      <div className="mx-auto max-w-4xl space-y-10 px-4 sm:px-6 lg:px-8">
+        <nav aria-label="Breadcrumb" className="text-body-sm text-content-muted">
+          <Link href="/" className="hover:text-content-primary">Home</Link>
+          <span aria-hidden="true"> / </span>
+          <Link href="/assistenza" className="hover:text-content-primary">Assistenza</Link>
+          <span aria-hidden="true"> / </span>
+          <span aria-current="page" className="font-medium text-content-primary">Guide</span>
         </nav>
 
-        {/* Header */}
-        <div className="text-center space-y-4">
-          <span className="inline-block px-3 py-1 text-body-sm font-semibold text-brand-700 bg-brand-50 border border-brand-200 rounded-full uppercase tracking-wider">
-            Istruzioni Operative
+        <header className="space-y-4 text-center">
+          <span className="inline-flex rounded-full border border-brand-200 bg-brand-50 px-3 py-1 text-body-sm font-semibold text-brand-700">
+            Installazione
           </span>
-          <h1 className="text-display md:text-[40px] font-extrabold text-content-primary tracking-tight">
-            Guide pratiche del software
+          <h1 className="text-display font-extrabold tracking-tight text-content-primary md:text-[40px]">
+            Guide per sistema operativo
           </h1>
-          <p className="text-body-lg text-content-secondary leading-relaxed">
-            Istruzioni dettagliate e sequenziali per configurare il software e iniziare a lavorare in laboratorio senza alcuna difficoltà tecnica.
+          <p className="text-body-lg leading-relaxed text-content-secondary">
+            Seleziona il sistema operativo e segui le indicazioni per il
+            pacchetto pubblicato e la configurazione separata del database.
+            La presenza di una guida non significa che sia già disponibile una
+            release per quel sistema.
           </p>
-        </div>
+        </header>
 
-        {/* Guides List */}
-        <div className="space-y-8">
+        <nav aria-label="Guide disponibili" className="grid grid-cols-1 gap-5 md:grid-cols-3">
           {GUIDES.map((guide) => (
-            <Card key={guide.slug} padding="lg" className="bg-white border-border-subtle space-y-6">
-              <div className="flex items-center justify-between">
-                <Badge variant="brand" size="sm">{guide.category}</Badge>
-                <span className="text-body-sm text-content-muted">{guide.readTime} di lettura</span>
-              </div>
-
-              <div>
-                <h2 className="text-heading-2 font-bold text-content-primary">
-                  {guide.title}
-                </h2>
-                <p className="text-body-md text-content-secondary mt-1">
-                  {guide.summary}
-                </p>
-              </div>
-
-              {/* Sections / Steps */}
-              <div className="space-y-4 pt-2 border-t border-border-subtle">
-                {guide.sections.map((section, idx) => (
-                  <div key={idx} className="p-4 rounded-lg bg-slate-50 border border-border-subtle space-y-2">
-                    <h3 className="font-bold text-body-md text-content-primary">
-                      {section.heading}
-                    </h3>
-                    <p className="text-body-sm text-content-secondary leading-relaxed">
-                      {section.content}
-                    </p>
-                    {section.tips && (
-                      <div className="flex items-start gap-2 pt-1 text-body-sm text-brand-800 bg-brand-50 p-2.5 rounded border border-brand-200">
-                        <Check className="w-4 h-4 text-brand-600 shrink-0 mt-0.5" />
-                        <span><strong>Nota:</strong> {section.tips}</span>
-                      </div>
-                    )}
-                  </div>
-                ))}
-              </div>
-            </Card>
+            <Link
+              key={guide.slug}
+              href={`/assistenza/guide/${guide.slug}`}
+              className="group rounded-xl border border-border-subtle bg-white p-6 transition-colors hover:border-brand-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
+            >
+              <h2 className="text-heading-3 font-bold text-content-primary group-hover:text-brand-700">
+                {guide.title}
+              </h2>
+              <p className="mt-3 text-body-sm leading-relaxed text-content-secondary">
+                {guide.summary}
+              </p>
+              <span className="mt-5 inline-flex font-semibold text-brand-700">
+                Apri la guida <span className="ml-1" aria-hidden="true">→</span>
+              </span>
+            </Link>
           ))}
-        </div>
+        </nav>
 
+        <p className="border-t border-border-subtle pt-5 text-body-sm leading-relaxed text-content-muted">
+          Le istruzioni per le funzioni operative saranno aggiunte dopo la
+          verifica delle procedure nel gestionale. Per ora questa sezione
+          pubblica contiene soltanto le guide di installazione.
+        </p>
       </div>
     </div>
   );

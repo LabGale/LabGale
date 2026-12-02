@@ -20,7 +20,7 @@ export function FinalCtaSection() {
         </h2>
 
         <p className="text-body-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
-          Consulta la pagina download per verificare la disponibilità e i requisiti delle release. Il progetto è distribuito gratuitamente.
+          Consulta la pagina Download per verificare quali pacchetti sono effettivamente pubblicati e leggere i relativi requisiti.
         </p>
 
         <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">

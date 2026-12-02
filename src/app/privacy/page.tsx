@@ -22,7 +22,7 @@ export default function PrivacyPolicyPage() {
 
           <p className="text-body-sm text-content-muted">
             Informativa ai sensi degli articoli 13 e 14 del Regolamento (UE)
-            2016/679 (GDPR). Ultimo aggiornamento: 3 novembre 2026.
+            2016/679 (GDPR). Ultimo aggiornamento: 2 dicembre 2026.
           </p>
         </div>
 
@@ -183,6 +183,37 @@ export default function PrivacyPolicyPage() {
               protezione dell'infrastruttura, per finalità tecniche,
               diagnostiche e di sicurezza.
             </p>
+
+            <p>
+              Per analizzare le visite e le prestazioni del sito viene
+              utilizzato Cloudflare Web Analytics. Il beacon raccoglie
+              informazioni sulle pagine visitate, sulla pagina di provenienza
+              e sulle prestazioni di caricamento e navigazione.
+            </p>
+
+            <p>
+              Quando il repository pubblico ufficiale sarà configurato, la
+              pagina Download effettuerà dal browser una richiesta pubblica e
+              non autenticata all'API REST di GitHub per mostrare i dati della
+              release stabile e i relativi asset. GitHub riceve i normali dati
+              tecnici della richiesta, come l'indirizzo IP e le informazioni
+              trasmesse dal browser. Il sito non invia un token GitHub né
+              registra i clic sui collegamenti di download. Finché il
+              repository non è configurato, la richiesta non viene eseguita.
+            </p>
+            <p>
+              Per ulteriori informazioni sulle modalità di trattamento di
+              GitHub è possibile consultare la{" "}
+              <a
+                href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-notice"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-primary hover:underline"
+              >
+                informativa privacy di GitHub
+              </a>
+              .
+            </p>
           </section>
 
           {/* 4. Finalità e basi giuridiche */}
@@ -249,6 +280,39 @@ export default function PrivacyPolicyPage() {
                 <p className="text-body-sm">
                   Base giuridica: adempimento di un obbligo legale
                   (art. 6, par. 1, lett. c GDPR).
+                </p>
+              </div>
+
+              <div>
+                <p className="font-semibold text-content-primary">
+                  D. Analisi delle visite e delle prestazioni
+                </p>
+
+                <p>
+                  Utilizzo di Cloudflare Web Analytics per comprendere
+                  l'utilizzo del sito e migliorarne le prestazioni.
+                </p>
+
+                <p className="text-body-sm">
+                  Base giuridica, ove siano trattati dati personali:
+                  legittimo interesse del Titolare a valutare e migliorare
+                  il sito (art. 6, par. 1, lett. f GDPR).
+                </p>
+              </div>
+
+              <div>
+                <p className="font-semibold text-content-primary">
+                  E. Visualizzazione delle release
+                </p>
+
+                <p>
+                  Richiesta a GitHub dei metadati delle release pubbliche e
+                  degli asset, quando il repository ufficiale sarà configurato.
+                </p>
+                <p className="text-body-sm">
+                  Base giuridica, ove siano trattati dati personali:
+                  legittimo interesse a fornire le informazioni di release
+                  richieste dall'utente (art. 6, par. 1, lett. f GDPR).
                 </p>
               </div>
             </div>
@@ -467,6 +531,13 @@ export default function PrivacyPolicyPage() {
                 fornitori di servizi email e comunicazione;
               </li>
               <li>
+                Cloudflare, fornitore del servizio Web Analytics;
+              </li>
+              <li>
+                GitHub, per la consultazione delle informazioni pubbliche
+                sulle release quando il repository ufficiale sarà configurato;
+              </li>
+              <li>
                 consulenti e professionisti incaricati, nei limiti
                 delle rispettive competenze;
               </li>
@@ -534,6 +605,64 @@ export default function PrivacyPolicyPage() {
               Il sito {productName} non utilizza attualmente Google
               Analytics, Cookiebot o strumenti di profilazione
               pubblicitaria.
+            </p>
+
+            <p>
+              Il sito utilizza Cloudflare Web Analytics per statistiche
+              sulle visite e sulle prestazioni. Secondo Cloudflare, il
+              beacon non utilizza cookie né legge o scrive dati nello
+              storage del browser e non segue i singoli utenti tra siti
+              diversi. Le informazioni raccolte includono URL delle pagine,
+              pagina di provenienza e metriche di prestazione.
+            </p>
+
+            <p>
+              Cloudflare riceve l'indirizzo IP nell'ambito della normale
+              gestione della richiesta HTTP del beacon. Cloudflare dichiara
+              che Web Analytics non raccoglie né utilizza i dati personali
+              dei visitatori e non segue gli utenti tra siti di clienti
+              diversi. Questo trattamento è distinto dagli eventuali log di
+              hosting e sicurezza; i dati tecnici della richiesta possono
+              essere trattati secondo le condizioni del servizio e della
+              rete utilizzata.
+            </p>
+
+            <p>
+              Per maggiori dettagli consulta la{" "}
+              <a
+                href="https://developers.cloudflare.com/speed/observatory/rum-beacon/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-primary hover:underline"
+              >
+                documentazione del beacon Cloudflare
+              </a>
+              , la{" "}
+              <a
+                href="https://developers.cloudflare.com/web-analytics/about/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-primary hover:underline"
+              >
+                descrizione di Cloudflare Web Analytics
+              </a>{" "}
+              e l'{" "}
+              <a
+                href="https://www.cloudflare.com/privacypolicy/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-primary hover:underline"
+              >
+                informativa privacy di Cloudflare
+              </a>.
+            </p>
+
+            <p>
+              Per la configurazione attuale non è presente un banner di
+              consenso riferito a Web Analytics: il beacon non utilizza cookie
+              né legge o scrive dati nello storage del browser. Se verranno
+              aggiunti strumenti diversi, informativa e modalità di consenso
+              dovranno essere rivalutate.
             </p>
 
             <p>

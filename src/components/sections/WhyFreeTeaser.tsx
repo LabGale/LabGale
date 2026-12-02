@@ -3,7 +3,13 @@ import Link from "next/link";
 import { SITE_CONFIG } from "@/config/site.config";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
-import { ShieldCheck, HardDrive, Sparkles, ArrowRight, HelpCircle } from "@/components/ui/Icons";
+import {
+  ArrowRight,
+  FlaskConical,
+  HardDrive,
+  HelpCircle,
+  ShieldCheck,
+} from "@/components/ui/Icons";
 
 export function WhyFreeTeaser() {
   return (
@@ -16,25 +22,25 @@ export function WhyFreeTeaser() {
             <div className="lg:col-span-8 space-y-4">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-body-sm font-semibold text-brand-800 bg-brand-100/70 border border-brand-300">
                 <HelpCircle className="w-4 h-4 text-brand-700" />
-                Trasparenza & Modello
+                Progetto indipendente
               </span>
               
               <h2 className="text-heading-1 md:text-display font-bold text-content-primary tracking-tight">
-                Perché {SITE_CONFIG.productName} è gratuito?
+                Il progetto open source
               </h2>
 
               <p className="text-body-lg text-content-secondary leading-relaxed">
-                {SITE_CONFIG.productName} è un progetto indipendente distribuito gratuitamente. Nella pagina dedicata trovi informazioni sulla licenza e sulle scelte relative al database e alla gestione dell'infrastruttura.
+                {SITE_CONFIG.productName} nasce dall'esperienza diretta nel laboratorio galenico ed è distribuito gratuitamente per scelta del suo autore. Il progetto valorizza la condivisione del lavoro e la trasparenza.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                 <div className="flex items-start gap-3">
                   <div className="p-2 rounded-md bg-white border border-brand-200 text-brand-600 shadow-sm shrink-0">
-                    <HardDrive className="w-5 h-5" />
+                    <FlaskConical className="w-5 h-5" />
                   </div>
                   <div>
-                    <h4 className="font-bold text-body-md text-content-primary">Distribuzione gratuita</h4>
-                    <p className="text-body-sm text-content-secondary">La pagina dedicata descrive la licenza applicabile e le condizioni del progetto.</p>
+                    <h4 className="font-bold text-body-md text-content-primary">Esperienza diretta</h4>
+                    <p className="text-body-sm text-content-secondary">Il progetto è ideato e sviluppato da Stefano Perna, farmacista.</p>
                   </div>
                 </div>
 
@@ -44,7 +50,7 @@ export function WhyFreeTeaser() {
                   </div>
                   <div>
                     <h4 className="font-bold text-body-md text-content-primary">Infrastruttura configurata dalla farmacia</h4>
-                    <p className="text-body-sm text-content-secondary">Database e servizi esterni scelti dalla farmacia possono avere requisiti e condizioni propri.</p>
+                    <p className="text-body-sm text-content-secondary">La licenza AGPL-3.0 e lo stato del repository sono descritti nella pagina dedicata.</p>
                   </div>
                 </div>
               </div>
@@ -62,7 +68,7 @@ export function WhyFreeTeaser() {
                   className="w-full justify-center"
                   rightIcon={<ArrowRight className="w-4 h-4" />}
                 >
-                  Leggi la risposta completa
+                  Scopri il progetto
                 </Button>
               </Card>
             </div>

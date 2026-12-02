@@ -2,6 +2,8 @@ import { MetadataRoute } from "next";
 import { SITE_CONFIG } from "@/config/site.config";
 import { FEATURES } from "@/data/features.data";
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = SITE_CONFIG.url;
   const currentDate = new Date().toISOString();
@@ -14,7 +16,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/perche-gratuito",
     "/assistenza",
     "/assistenza/guide",
-    "/assistenza/video",
     "/assistenza/faq",
     "/chi-siamo",
     "/contatti",
@@ -34,5 +35,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  return [...staticRoutes, ...featureRoutes];
+  const guideRoutes = [
+    "/assistenza/guide/installazione-windows",
+    "/assistenza/guide/installazione-macos",
+    "/assistenza/guide/installazione-linux",
+  ].map((route) => ({
+    url: `${baseUrl}${route}`,
+    lastModified: currentDate,
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+  }));
+
+  return [...staticRoutes, ...featureRoutes, ...guideRoutes];
 }

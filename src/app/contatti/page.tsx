@@ -74,17 +74,16 @@ export default function ContactPage() {
         {/* Header */}
         <div className="text-center space-y-4">
           <span className="inline-block px-3 py-1 text-body-sm font-semibold text-brand-700 bg-brand-50 border border-brand-200 rounded-full uppercase tracking-wider">
-            Canali Diretti
+            Contatti del progetto
           </span>
 
           <h1 className="text-display md:text-[40px] font-extrabold text-content-primary tracking-tight">
-            Contatti e Supporto
+            Contatti LabGale
           </h1>
 
           <p className="text-body-lg text-content-secondary leading-relaxed">
-            Hai domande, suggerimenti sulle funzionalità o necessiti
-            di supporto tecnico per il tuo laboratorio? Scrivici
-            direttamente.
+            Per informazioni sul progetto o per inviare una segnalazione,
+            puoi scrivere direttamente all'autore.
           </p>
         </div>
 
@@ -104,7 +103,7 @@ export default function ContactPage() {
                 {SITE_CONFIG.contact.email && (
                   <div>
                     <span className="block font-semibold text-content-primary">
-                      Email Supporto:
+                      Email di contatto:
                     </span>
                     <a
                       href={`mailto:${SITE_CONFIG.contact.email}`}
@@ -175,10 +174,11 @@ export default function ContactPage() {
             </Card>
 
             <div className="p-4 rounded-lg bg-brand-50 border border-brand-200 text-body-sm text-brand-800 space-y-1">
-              <p className="font-semibold">Tempi di Risposta:</p>
+              <p className="font-semibold">Gestione delle richieste</p>
               <p>
-                Rispondiamo ordinariamente entro 24-48 ore lavorative
-                a tutte le richieste dei farmacisti.
+                Il progetto è seguito individualmente. I tempi di risposta
+                non sono garantiti e non è attivo un servizio di assistenza
+                continuativo.
               </p>
             </div>
           </div>
@@ -200,9 +200,8 @@ export default function ContactPage() {
                   </h3>
 
                   <p className="text-body-md text-content-secondary">
-                    Grazie per averci contattato. Ti risponderemo
-                    all'indirizzo email indicato nel più breve
-                    tempo possibile.
+                    La richiesta è stata inviata. La presa in carico e i
+                    tempi di risposta non sono garantiti.
                   </p>
 
                   <Button
@@ -239,7 +238,7 @@ export default function ContactPage() {
                       htmlFor="name"
                       className="block text-body-sm font-semibold text-content-primary mb-1"
                     >
-                      Nome e Cognome / Dottore *
+                      Nome e cognome *
                     </label>
 
                     <input
@@ -248,7 +247,7 @@ export default function ContactPage() {
                       type="text"
                       required
                       maxLength={100}
-                      placeholder="Dott. Mario Rossi"
+                      placeholder="Nome Cognome"
                       className="w-full h-10 px-3 rounded-md border border-border-strong text-body-md focus:border-brand-600 focus:ring-1 focus:ring-brand-600 outline-none"
                     />
                   </div>
@@ -309,7 +308,7 @@ export default function ContactPage() {
                         Informazioni generali sul gestionale
                       </option>
                       <option>
-                        Assistenza per installazione
+                        Informazioni sull'installazione
                       </option>
                       <option>
                         Segnalazione o suggerimento nuova funzione
@@ -338,9 +337,8 @@ export default function ContactPage() {
                   </div>
 
                   <p className="text-[11px] text-content-muted">
-                    Inviando il modulo acconsenti al trattamento
-                    dei dati per la gestione della richiesta secondo
-                    l'informativa Privacy.
+                    I dati inseriti saranno trattati per gestire la richiesta,
+                    secondo quanto descritto nell'informativa Privacy.
                   </p>
 
                   {/* Messaggio di errore */}
@@ -362,7 +360,7 @@ export default function ContactPage() {
                   >
                     {loading
                       ? "Invio in corso..."
-                      : "Invia messaggio"}
+                      : "Invia richiesta"}
                   </Button>
                 </form>
               )}

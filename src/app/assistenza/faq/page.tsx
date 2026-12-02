@@ -9,8 +9,8 @@ import { ChevronRight, HelpCircle, ArrowRight } from "@/components/ui/Icons";
 import { Button } from "@/components/ui/Button";
 
 export const metadata: Metadata = {
-  title: "Domande Frequenti (FAQ) sul Gestionale Galenico",
-  description: "Risposte a tutte le domande su costi, licenza, funzionamento in locale, requisiti tecnici e conformità alle Norme di Buona Preparazione.",
+  title: "Domande frequenti | LabGale",
+  description: "Informazioni su progetto, licenza, release, MongoDB e responsabilità professionale.",
 };
 
 export default function FaqPage() {
@@ -45,7 +45,7 @@ export default function FaqPage() {
             Domande Frequenti
           </h1>
           <p className="text-body-lg text-content-secondary leading-relaxed">
-            Tutto ciò che desideri sapere su {SITE_CONFIG.productName}: costi, licenze, funzionamento su computer locale e adempimenti normativi.
+            Informazioni sul progetto, sull'installazione e sull'uso previsto del gestionale.
           </p>
         </div>
 
@@ -70,10 +70,10 @@ export default function FaqPage() {
             Hai una domanda specifica sul tuo laboratorio?
           </h3>
           <p className="text-body-md text-content-secondary max-w-xl mx-auto">
-            Siamo a disposizione per rispondere a qualsiasi dubbio operativo o normativo.
+            Per informazioni sul progetto puoi scrivere direttamente all'autore. I tempi di risposta non sono garantiti.
           </p>
           <Button href="/contatti" variant="primary" size="md">
-            Scrivi al supporto
+            Contatti
           </Button>
         </div>
 
